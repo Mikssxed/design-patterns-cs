@@ -1,10 +1,13 @@
 ﻿using ConsoleApp1;
 using ConsoleApp1.abstractFactory;
+using ConsoleApp1.chain;
 using ConsoleApp1.factory;
 using ConsoleApp1.Mediator;
 using ConsoleApp1.Observer;
 using ConsoleApp1.singleton;
+using ConsoleApp1.state;
 using ConsoleApp1.strategy;
+using ConsoleApp1.template;
 
 var builder = new InvoiceBuilder();
 var invoice = builder.SetDate(DateTime.Now)
@@ -54,3 +57,39 @@ new RegisterClientView(submitButton, clientType);
 submitButton.Click();
 
 clientType.Check();
+
+var requestContext = new RequestContext()
+{
+    Request = new Request()
+    {
+        EntityId = 101,
+        UserId = 14,
+        UserRole = "User"
+    },
+    Response = new Response()
+};
+
+var resultHandler = new ResultHandler(null);
+var validationHandler = new ValidationHandler(resultHandler);
+var authorizationHandler = new AuthorizationHandler(validationHandler);
+authorizationHandler.Handle(requestContext);
+Console.WriteLine($"Success: {requestContext.Response.IsSuccess}, Message: {requestContext.Response.Message}");
+
+var pdfGenerator = new PdfGenerator();
+pdfGenerator.GenerateReport();
+
+var excelGenerator = new ExcelGenerator();
+excelGenerator.GenerateReport();
+
+var csvGenerator = new CsvGenerator();
+csvGenerator.GenerateReport();
+
+var context = new Context();
+context.EjectCard();
+context.InsertCard();
+context.InsertPin(1234);
+context.InsertPin(888);
+context.WithdrawCash(2000);
+context.InsertCard();
+context.InsertPin(888);
+context.WithdrawCash(200);
