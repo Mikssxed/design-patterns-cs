@@ -1,9 +1,13 @@
 ﻿using ConsoleApp1;
 using ConsoleApp1.abstractFactory;
+using ConsoleApp1.adapter;
 using ConsoleApp1.chain;
+using ConsoleApp1.decorator;
+using ConsoleApp1.Facade;
 using ConsoleApp1.factory;
 using ConsoleApp1.Mediator;
 using ConsoleApp1.Observer;
+using ConsoleApp1.proxy;
 using ConsoleApp1.singleton;
 using ConsoleApp1.state;
 using ConsoleApp1.strategy;
@@ -93,3 +97,16 @@ context.WithdrawCash(2000);
 context.InsertCard();
 context.InsertPin(888);
 context.WithdrawCash(200);
+
+INotificationSender notificationSender = new EmailSender();
+notificationSender.SendNotification(1, new Notification { Title = "Test Email", Body = "This is a test email notification." });
+
+var scanFacade = new ScanFacade();
+scanFacade.Scan("wefwefw");
+
+var pizzaBase = new LargePizza();
+var cheesePizza = new CheesePizzaDecorator(pizzaBase);
+cheesePizza.CalculatePrice();
+
+var youtubeService = new ProxyYoutubeService();
+youtubeService.GetVideo(123);
